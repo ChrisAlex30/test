@@ -1,75 +1,73 @@
-import * as React from "react";
-import { StyleSheet, View } from "react-native";
-import { Text, TextInput } from "react-native-paper";
+// Home.tsx
+import AppTextInput from '@/components/app-text-input';
+import * as React from 'react';
+import { View } from 'react-native';
+import { useTheme } from 'react-native-paper';
 
-export default function InputVariants() {
-  const [value, setValue] = React.useState("");
+export default function Home() {
+  const theme = useTheme();
+  const [v1, setV1] = React.useState('Input');
+  const [v2, setV2] = React.useState('Input');
+  const [v3, setV3] = React.useState('Input');
+  const [v4, setV4] = React.useState('Input');
 
   return (
-    <View style={styles.container}>
+    <View
+      style={{
+        flex: 1,
+        paddingTop: 80,     // ✅ pushes everything down
+        paddingHorizontal: 24,
+        gap: 24,            // ✅ space between inputs
+        backgroundColor: theme.colors.background,
+
+      }}
+    >
       {/* Default */}
-      <TextInput
+      <AppTextInput
         label="Label"
-        value={value}
-        onChangeText={setValue}
-        mode="flat"
-        style={styles.input}
-        right={<TextInput.Icon icon="close" onPress={() => setValue("")} />}
+        value={v1}
+        onChangeText={setV1}
+        supportingText="Supporting text"
+        clearable
       />
-      <Text style={styles.helper}>Supporting text</Text>
 
-      {/* Focused */}
-      <TextInput
+      {/* Success / active (green underline + green helper + icons) */}
+      <AppTextInput
         label="Label"
-        value={value}
-        onChangeText={setValue}
-        mode="flat"
-        style={styles.input}
-        right={<TextInput.Icon icon="close" onPress={() => setValue("")} />}
-        theme={{ colors: { primary: "green" } }} // focus color
+        value={v2}
+        onChangeText={setV2}
+        supportingText="Supporting text"
+        status="success"
+        clearable
       />
-      <Text style={[styles.helper, { color: "green" }]}>Supporting text</Text>
 
-      {/* Error */}
-      <TextInput
+      {/* Focused look (white/primary underline) */}
+      <AppTextInput
         label="Label"
-        value={value}
-        onChangeText={setValue}
-        mode="flat"
-        style={styles.input}
-        error
-        right={<TextInput.Icon icon="alert-circle" />}
+        value={v3}
+        onChangeText={setV3}
+        supportingText="Supporting text"
+        status="default"
+        clearable
       />
-      <Text style={[styles.helper, { color: "red" }]}>Supporting text</Text>
+
+      {/* Error (red underline + error icon + red helper) */}
+      <AppTextInput
+        label="Label"
+        value={v4}
+        onChangeText={setV4}
+        supportingText="Supporting text"
+        status="error"
+      />
 
       {/* Disabled */}
-      <TextInput
+      <AppTextInput
         label="Label"
-        value={value}
-        mode="flat"
-        style={styles.input}
-        editable={false}
-        right={<TextInput.Icon icon="close" />}
+        value=""
+        supportingText="Supporting text"
+        status="disabled"
+        disabled
       />
-      <Text style={styles.helper}>Supporting text</Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    justifyContent: "center",
-    backgroundColor: "#000", // black background to match Figma
-  },
-  input: {
-    marginBottom: 8,
-    backgroundColor: "black",
-  },
-  helper: {
-    marginBottom: 16,
-    fontSize: 12,
-    color: "gray",
-  },
-});

@@ -1,4 +1,4 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { appTheme } from "@/constants/paper-theme";
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Provider as PaperProvider } from "react-native-paper";
@@ -14,8 +14,10 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <PaperProvider>
+
+
+    
+      <PaperProvider theme={appTheme}>
 
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
@@ -23,6 +25,18 @@ export default function RootLayout() {
       </Stack>
       <StatusBar style="auto" />
       </PaperProvider>
-    </ThemeProvider>
+   
+
+
+    // <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    //   <PaperProvider>
+
+    //   <Stack>
+    //     <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+    //     <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+    //   </Stack>
+    //   <StatusBar style="auto" />
+    //   </PaperProvider>
+    // </ThemeProvider>
   );
 }
