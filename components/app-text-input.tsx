@@ -14,6 +14,7 @@ type Props = {
   leftIcon?: string;
   style?: any;
   disabled?: boolean;
+  screenWidth?:number
 };
 
 export default function AppTextInput({
@@ -26,6 +27,7 @@ export default function AppTextInput({
   //leftIcon = 'close-circle-outline',
   style,
   disabled,
+  screenWidth=220
 }: Props) {
   const theme = useTheme();
 
@@ -38,11 +40,11 @@ export default function AppTextInput({
       icon: theme.colors.onSurfaceVariant,
     },
     success: {
-      underline: '#49C468',
-      active: '#49C468',
+      underline: theme.colors.primary,
+      active: theme.colors.onSurface,
       text: theme.colors.onSurface,
-      helper: '#49C468',
-      icon: '#49C468',
+      helper: theme.colors.primary,
+      icon: theme.colors.primary,
     },
     error: {
       underline: theme.colors.error,
@@ -63,7 +65,7 @@ export default function AppTextInput({
   const c = palette[disabled ? 'disabled' : status];
 
   return (
-    <View style={{ width: 220 }}>
+    <View style={{ width: screenWidth }}>
       {/* Small top-left label like the Figma shot */}
       <Text variant="labelSmall" style={{ color: c.helper, marginBottom: 4, marginLeft:16 }}>
         {label}
