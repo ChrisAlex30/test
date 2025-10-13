@@ -38,13 +38,15 @@ export default function AppTextInput({
       text: theme.colors.onSurface,
       helper: theme.colors.onSurfaceVariant,
       icon: theme.colors.onSurfaceVariant,
+      supportingText:theme.colors.onSurfaceVariant
     },
     success: {
       underline: theme.colors.primary,
-      active: theme.colors.onSurface,
+      active: theme.colors.primary,
       text: theme.colors.onSurface,
       helper: theme.colors.primary,
       icon: theme.colors.primary,
+      supportingText:theme.colors.onSurface
     },
     error: {
       underline: theme.colors.error,
@@ -52,6 +54,7 @@ export default function AppTextInput({
       text: theme.colors.onSurface,
       helper: theme.colors.error,
       icon: theme.colors.error,
+      supportingText:theme.colors.onSurfaceVariant
     },
     disabled: {
       underline: theme.colors.surfaceDisabled,
@@ -59,6 +62,7 @@ export default function AppTextInput({
       text: theme.colors.onSurfaceDisabled,
       helper: theme.colors.onSurfaceDisabled,
       icon: theme.colors.onSurfaceDisabled,
+      supportingText:theme.colors.onSurfaceVariant
     },
   } as const;
 
@@ -99,7 +103,7 @@ export default function AppTextInput({
       {supportingText ? (
         <HelperText
           type={status === 'error' ? 'error' : 'info'}
-          style={{ color: c.helper, marginTop: 2 }}
+          style={{ color: c.supportingText, marginTop: 2 }}
           visible
         >
           {supportingText}
